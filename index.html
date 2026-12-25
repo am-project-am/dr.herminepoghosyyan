@@ -4,17 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fbf5f3">
 <title>Հերմինե Պողոսյան | Բժիշկ-ռադիոլոգ</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --cream:#fffaf7;
-  --pink:#f4dfe3;
-  --rose:#d9aeb8;
-  --dark:#49383d;
-  --muted:#806d72;
+  --cream:#fbf5f2;
+  --pink:#f4e5e5;
+  --pink-light:#fffaf8;
+  --rose:#c28f98;
+  --dark:#493b40;
+  --muted:#817178;
+  --line:#ead9d9;
+  --white:#ffffff;
 }
 
 * {
@@ -23,432 +29,625 @@
   box-sizing:border-box;
 }
 
-html { scroll-behavior:smooth; }
-
-body {
-  background:var(--cream);
-  color:var(--dark);
-  font-family:'Noto Sans Armenian',sans-serif;
-  line-height:1.8;
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
 }
 
+body {
+  font-family:'Noto Sans Armenian', sans-serif;
+  background:var(--cream);
+  color:var(--dark);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+
+button, select, input {
+  font-family:inherit;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+img {
+  max-width:100%;
+  display:block;
+}
+
+.container {
+  width:min(1160px, 90%);
+  margin:auto;
+}
+
+/* HEADER */
+
 header {
-  position:absolute;
+  position:sticky;
   top:0;
-  width:100%;
-  padding:22px 8%;
+  z-index:100;
+  background:rgba(255,250,248,.96);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+
+.navbar {
+  min-height:82px;
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  z-index:20;
-  gap:15px;
+  justify-content:space-between;
+  gap:20px;
 }
 
 .logo {
   font-family:'Playfair Display',serif;
-  font-size:23px;
-  letter-spacing:1.5px;
+  font-size:24px;
+  font-weight:600;
+  color:var(--dark);
   white-space:nowrap;
 }
 
-.header-right {
+.logo span {
+  color:var(--rose);
+}
+
+.nav-links {
   display:flex;
   align-items:center;
-  gap:22px;
+  gap:26px;
 }
 
-nav {
-  display:flex;
-  flex-wrap:wrap;
-  gap:20px;
+.nav-links a {
+  font-size:13px;
+  font-weight:600;
+  color:var(--muted);
+  transition:.25s;
 }
 
-nav a {
-  color:var(--dark);
-  text-decoration:none;
+.nav-links a:hover {
+  color:var(--rose);
+}
+
+/* LANGUAGE SELECTOR */
+
+.language-box {
+  position:relative;
+  flex-shrink:0;
+}
+
+.language-select {
+  appearance:none;
+  -webkit-appearance:none;
+  border:1px solid #e5cdce;
+  background:#fffaf8;
+  color:#493b40;
+  border-radius:30px;
+  padding:11px 36px 11px 16px;
+  font-family:'Noto Sans Armenian',sans-serif;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.5;
+  letter-spacing:0;
+  outline:none;
+  cursor:pointer;
+  min-width:112px;
+  box-shadow:0 3px 12px rgba(120,80,90,.06);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+.language-box:after {
+  content:"⌄";
+  position:absolute;
+  right:14px;
+  top:50%;
+  transform:translateY(-55%);
+  color:var(--rose);
+  font-size:17px;
+  pointer-events:none;
+}
+
+.language-select:focus {
+  border-color:var(--rose);
+}
+
+.language-select option {
+  font-family:'Noto Sans Armenian',sans-serif;
+  background:#fffaf8;
+  color:#493b40;
+  font-size:14px;
+}
+
+/* HERO */
+
+.hero {
+  padding:85px 0 90px;
+  background:
+    radial-gradient(circle at 15% 20%,rgba(239,215,216,.55),transparent 35%),
+    linear-gradient(135deg,#fffaf8,#f7ebea);
+}
+
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  align-items:center;
+  gap:65px;
+}
+
+.hero-small {
+  color:var(--rose);
   font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+  margin-bottom:22px;
+}
+
+.hero h1 {
+  font-size:clamp(34px,5vw,57px);
+  line-height:1.35;
+  font-weight:700;
+  color:var(--dark);
+  margin-bottom:15px;
+  overflow-wrap:break-word;
+}
+
+.hero h2 {
+  font-size:19px;
+  font-weight:500;
+  color:var(--rose);
+  line-height:1.8;
+  margin-bottom:23px;
+}
+
+.hero-description {
+  color:var(--muted);
+  font-size:15px;
+  line-height:2.1;
+  max-width:520px;
+}
+
+.hero-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:30px;
+  padding:15px 27px;
+  background:var(--rose);
+  color:white;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:700;
   transition:.3s;
 }
 
-nav a:hover { color:#bd8191; }
-
-.language-select {
-  border:1px solid #dfbdc5;
-  border-radius:25px;
-  padding:9px 13px;
-  background:#fffaf7;
-  color:var(--dark);
-  font-family:inherit;
-  cursor:pointer;
-  outline:none;
-  font-size:12px;
+.hero-button:hover {
+  background:#a97681;
+  transform:translateY(-3px);
 }
 
-.hero {
-  min-height:100vh;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  align-items:center;
-  gap:55px;
-  padding:130px 10% 75px;
-  background:linear-gradient(135deg,#fffaf7,#f7e9e9);
+.hero-photo-wrap {
+  position:relative;
+  padding:15px;
 }
 
-.hero-text { animation:appear 1.2s ease; }
-
-.eyebrow {
-  color:#b77d8d;
-  letter-spacing:3px;
-  font-size:12px;
-  margin-bottom:20px;
-}
-
-h1 {
-  font-size:clamp(35px,5vw,58px);
-  line-height:1.3;
-  font-weight:500;
-  margin-bottom:20px;
-}
-
-.hero-text h2 {
-  font-size:19px;
-  font-weight:400;
-  color:#987982;
-  margin-bottom:25px;
-}
-
-.hero-text p {
-  color:var(--muted);
-  font-size:15px;
-  max-width:480px;
-}
-
-.hero-image { position:relative; animation:appear 1.5s ease; }
-
-.hero-image img {
-  width:100%;
-  height:570px;
-  object-fit:cover;
-  border-radius:190px 190px 15px 15px;
-  box-shadow:0 20px 55px #9c788022;
-}
-
-.hero-image:after {
+.hero-photo-wrap:before {
   content:"";
   position:absolute;
-  inset:15px -15px -15px 15px;
-  border:1px solid var(--rose);
-  border-radius:190px 190px 15px 15px;
-  z-index:-1;
+  inset:0;
+  border:1px solid #d9b9bd;
+  border-radius:180px 180px 18px 18px;
+  transform:rotate(3deg);
 }
 
-.section { padding:100px 10%; }
-
-.section-title {
-  text-align:center;
-  margin-bottom:55px;
-}
-
-.section-title span {
-  color:#c18c9b;
-  font-size:12px;
-  letter-spacing:3px;
-}
-
-.section-title h2 {
-  font-size:32px;
-  font-weight:500;
-  margin-top:10px;
-}
-
-.line {
-  width:55px;
-  height:2px;
-  background:var(--rose);
-  margin:20px auto;
-}
-
-.profile-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:55px;
-  align-items:center;
-}
-
-.profile-grid img {
+.hero-photo {
+  position:relative;
   width:100%;
-  max-height:570px;
+  height:510px;
   object-fit:cover;
-  border-radius:12px;
-  box-shadow:0 15px 40px #9c788018;
+  border-radius:180px 180px 18px 18px;
+  box-shadow:0 20px 55px rgba(100,65,75,.13);
+  background:#f2e4e2;
 }
 
-.profile-text h3 {
-  font-size:24px;
-  margin-bottom:18px;
-  font-weight:500;
+/* GENERAL SECTIONS */
+
+section.content-section {
+  padding:90px 0;
 }
 
-.profile-text p {
-  color:var(--muted);
-  font-size:14px;
+.section-heading {
+  text-align:center;
+  margin-bottom:48px;
+}
+
+.section-heading span {
+  display:block;
+  color:var(--rose);
+  font-family:'Playfair Display',serif;
+  font-size:13px;
+  letter-spacing:3px;
   margin-bottom:12px;
 }
 
-.info-card {
-  background:white;
-  border:1px solid #f0dfe2;
-  padding:25px;
+.section-heading h2 {
+  color:var(--dark);
+  font-size:29px;
+  font-weight:700;
+  line-height:1.6;
+}
+
+.heading-line {
+  width:55px;
+  height:2px;
+  background:var(--rose);
+  margin:17px auto 0;
+}
+
+/* ABOUT */
+
+.about {
+  background:#fffaf8;
+}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:65px;
+  align-items:center;
+}
+
+.about-image {
+  width:100%;
+  height:440px;
+  object-fit:cover;
   border-radius:12px;
-  margin-bottom:18px;
-  transition:.35s;
+  box-shadow:0 15px 40px rgba(100,65,75,.10);
 }
 
-.info-card:hover {
-  transform:translateY(-4px);
-  box-shadow:0 12px 30px #b58d971a;
+.about-text h3 {
+  font-size:24px;
+  margin-bottom:20px;
+  color:var(--dark);
 }
 
-.info-card h3 {
-  color:#a96f80;
-  font-size:16px;
-  margin-bottom:10px;
-}
-
-.info-card p {
+.about-text p {
   font-size:14px;
   color:var(--muted);
-  margin:5px 0;
+  line-height:2.2;
 }
 
-.year { color:#bd8796; font-weight:600; }
+/* EXPERIENCE */
 
-.education { background:#f8edef; }
+.experience {
+  background:var(--cream);
+}
 
-.education-list {
+.timeline {
   max-width:850px;
   margin:auto;
 }
 
-/* PHOTO GALLERY */
-
-.gallery-section {
-  background:#fffaf7;
-  overflow:hidden;
+.timeline-item {
+  position:relative;
+  padding:0 0 30px 28px;
+  margin-left:8px;
+  border-left:1px solid #d9b9bd;
 }
 
-.gallery-window {
-  width:100%;
-  overflow:hidden;
-  padding:12px 0 25px;
+.timeline-item:last-child {
+  border-left:1px solid transparent;
+  padding-bottom:0;
 }
 
-.gallery-track {
-  display:flex;
-  width:max-content;
-  gap:25px;
-  animation:galleryMove 35s linear infinite;
+.timeline-item:before {
+  content:"";
+  position:absolute;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:var(--rose);
+  left:-6px;
+  top:5px;
 }
 
-.gallery-track:hover {
-  animation-play-state:paused;
+.timeline-date {
+  color:var(--rose);
+  font-weight:700;
+  font-size:13px;
+  margin-bottom:9px;
 }
 
-.gallery-card {
-  width:620px;
-  min-height:280px;
-  flex-shrink:0;
-  display:flex;
-  align-items:center;
-  gap:24px;
-  background:#fff;
-  border:1px solid #f0dfe2;
-  border-radius:14px;
-  padding:17px;
-  box-shadow:0 12px 35px #9c788015;
+.timeline-item h3 {
+  font-size:16px;
+  line-height:1.8;
+  margin-bottom:5px;
 }
 
-.gallery-card img {
-  width:235px;
-  height:245px;
-  flex-shrink:0;
-  object-fit:cover;
-  border-radius:9px;
-}
-
-.gallery-info {
-  padding:10px;
-}
-
-.gallery-info .small-title {
-  color:#bd8796;
-  font-size:10px;
-  letter-spacing:2px;
-  margin-bottom:12px;
-}
-
-.gallery-info h3 {
-  font-family:'Playfair Display',serif;
-  font-size:23px;
-  font-weight:500;
-  margin-bottom:12px;
-  line-height:1.4;
-}
-
-.gallery-info p {
+.timeline-item p {
   color:var(--muted);
   font-size:13px;
   line-height:1.9;
 }
 
-.gallery-info .gallery-line {
-  width:40px;
-  height:2px;
-  background:var(--rose);
-  margin:15px 0;
+/* EDUCATION */
+
+.education {
+  background:#fffaf8;
 }
 
-@keyframes galleryMove {
-  from { transform:translateX(0); }
-  to { transform:translateX(-50%); }
+.education-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.education-card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:24px;
+  transition:.25s;
+}
+
+.education-card:hover {
+  border-color:#d4aeb3;
+  box-shadow:0 10px 28px rgba(100,65,75,.07);
+}
+
+.education-year {
+  color:var(--rose);
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+
+.education-card h3 {
+  font-size:15px;
+  line-height:1.9;
+  margin-bottom:8px;
+}
+
+.education-card p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+}
+
+/* GALLERY - STATIC IMAGES */
+
+.gallery {
+  background:var(--cream);
+}
+
+.gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;
+}
+
+.gallery-item {
+  background:#fffaf8;
+  padding:9px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  overflow:hidden;
+}
+
+.gallery-item img {
+  width:100%;
+  height:300px;
+  object-fit:cover;
+  border-radius:8px;
+  background:#f2e4e2;
 }
 
 /* CONTACT */
 
 .contact {
-  background:linear-gradient(135deg,#f7e9eb,#fffaf7);
-  text-align:center;
+  background:#fffaf8;
+}
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
 }
 
 .contact-card {
-  max-width:650px;
-  margin:auto;
   background:white;
-  padding:45px 25px;
-  border-radius:15px;
-  box-shadow:0 15px 40px #9c788018;
+  border:1px solid var(--line);
+  border-radius:13px;
+  text-align:center;
+  padding:30px 18px;
 }
 
-.contact-card p {
-  margin:13px 0;
-  color:var(--muted);
+.contact-icon {
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:#f8e9e8;
+  color:var(--rose);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 16px;
+  font-size:21px;
 }
 
+.contact-card h3 {
+  font-size:15px;
+  margin-bottom:10px;
+}
+
+.contact-card p,
 .contact-card a {
-  color:#a96f80;
-  text-decoration:none;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+  overflow-wrap:anywhere;
 }
 
-.social {
-  display:inline-block;
-  margin-top:20px;
-  padding:12px 28px;
-  border:1px solid #d9aeb8;
-  border-radius:30px;
-  transition:.3s;
+.contact-card a:hover {
+  color:var(--rose);
 }
 
-.social:hover {
-  background:#d9aeb8;
-  color:white;
-}
+/* FOOTER */
 
 footer {
-  padding:25px;
+  background:#493b40;
+  color:#fff4f2;
+  padding:32px 0;
   text-align:center;
+}
+
+footer .footer-name {
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  margin-bottom:9px;
+}
+
+footer p {
   font-size:12px;
-  color:#987982;
-  background:#fffaf7;
+  color:#e7d4d6;
+  line-height:1.9;
 }
 
-@keyframes appear {
-  from { opacity:0; transform:translateY(25px); }
-  to { opacity:1; transform:translateY(0); }
-}
+/* RESPONSIVE */
 
-/* MOBILE */
-
-@media(max-width:850px) {
-  header {
-    padding:15px 5%;
-    flex-direction:column;
-    gap:10px;
+@media(max-width:900px) {
+  .nav-links {
+    gap:13px;
   }
 
-  .header-right {
-    flex-direction:column;
-    gap:8px;
+  .nav-links a {
+    font-size:11px;
   }
 
-  nav {
-    justify-content:center;
-    gap:12px;
-  }
-
-  nav a { font-size:11px; }
-
-  .hero {
-    grid-template-columns:1fr;
-    padding:175px 7% 60px;
-    text-align:center;
+  .hero-grid {
     gap:35px;
   }
 
-  .hero-text p { margin:auto; }
-
-  .hero-image img {
+  .hero-photo {
     height:430px;
-    border-radius:150px 150px 12px 12px;
   }
 
-  .section { padding:70px 7%; }
+  .gallery-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
 
-  .profile-grid {
+  .gallery-item img {
+    height:300px;
+  }
+}
+
+@media(max-width:650px) {
+  .navbar {
+    min-height:72px;
+    flex-wrap:wrap;
+    padding:12px 0;
+    gap:12px;
+  }
+
+  .logo {
+    font-size:21px;
+  }
+
+  .nav-links {
+    order:3;
+    width:100%;
+    overflow-x:auto;
+    padding:8px 0 4px;
+    justify-content:flex-start;
+    gap:20px;
+  }
+
+  .nav-links a {
+    white-space:nowrap;
+    font-size:11px;
+  }
+
+  .language-select {
+    min-width:100px;
+    padding:9px 32px 9px 13px;
+  }
+
+  .hero {
+    padding:55px 0 65px;
+  }
+
+  .hero-grid,
+  .about-grid {
     grid-template-columns:1fr;
-    gap:30px;
+    gap:35px;
   }
 
-  .section-title h2 { font-size:26px; }
-
-  .gallery-track { gap:15px; }
-
-  .gallery-card {
-    width: min(88vw, 470px);
-    min-height:190px;
-    gap:13px;
-    padding:12px;
+  .hero-content {
+    text-align:center;
   }
 
-  .gallery-card img {
-    width:40%;
-    height:190px;
+  .hero-description {
+    margin:auto;
   }
 
-  .gallery-info { padding:4px; }
+  .hero-photo-wrap {
+    max-width:420px;
+    margin:auto;
+    width:100%;
+  }
 
-  .gallery-info h3 { font-size:18px; }
+  .hero-photo {
+    height:430px;
+  }
 
-  .gallery-info p { font-size:11px; }
+  section.content-section {
+    padding:65px 0;
+  }
+
+  .section-heading {
+    margin-bottom:32px;
+  }
+
+  .section-heading h2 {
+    font-size:24px;
+  }
+
+  .about-image {
+    height:350px;
+  }
+
+  .education-grid {
+    grid-template-columns:1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:11px;
+  }
+
+  .gallery-item {
+    padding:6px;
+  }
+
+  .gallery-item img {
+    height:220px;
+  }
+
+  .contact-grid {
+    grid-template-columns:1fr;
+  }
 }
 
-@media(max-width:420px) {
-  .logo { font-size:20px; }
-
-  .gallery-card {
-    width:88vw;
-    min-height:170px;
+@media(max-width:380px) {
+  .gallery-item img {
+    height:175px;
   }
 
-  .gallery-card img { height:165px; }
-
-  .gallery-info h3 { font-size:16px; }
-
-  .gallery-info p { font-size:10px; }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  .gallery-track { animation:none; }
-  html { scroll-behavior:auto; }
+  .hero-photo {
+    height:350px;
+  }
 }
 </style>
 </head>
@@ -456,10 +655,13 @@ footer {
 <body>
 
 <header>
-  <div class="logo">Hermine Poghosyan</div>
+  <div class="container navbar">
 
-  <div class="header-right">
-    <nav>
+    <a href="#home" class="logo">
+      HERMINE <span>POGHOSYAN</span>
+    </a>
+
+    <nav class="nav-links">
       <a href="#about" data-i18n="navAbout">Իմ մասին</a>
       <a href="#experience" data-i18n="navExperience">Փորձ</a>
       <a href="#education" data-i18n="navEducation">Կրթություն</a>
@@ -467,476 +669,491 @@ footer {
       <a href="#contact" data-i18n="navContact">Կապ</a>
     </nav>
 
-    <select class="language-select" id="languageSelect">
-      <option value="hy">Հայերեն</option>
-      <option value="ru">Русский</option>
-      <option value="en">English</option>
-    </select>
+    <div class="language-box">
+      <select class="language-select" id="languageSelect" aria-label="Choose language">
+        <option value="hy">Հայերեն</option>
+        <option value="ru">Русский</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
   </div>
 </header>
 
-<section class="hero">
-  <div class="hero-text">
-    <div class="eyebrow" data-i18n="eyebrow">
-      ԲԺՇԿՈՒԹՅՈՒՆ · ՄԱՍՆԱԳԻՏՈՒԹՅՈՒՆ · ՀՈԳԱՏԱՐՈՒԹՅՈՒՆ
-    </div>
+<main>
 
-    <h1>Հերմինե<br>Պողոսյան</h1>
+<!-- HERO -->
 
-    <h2 data-i18n="specialty">Բժիշկ-ռադիոլոգ</h2>
+<section class="hero" id="home">
+  <div class="container hero-grid">
 
-    <p data-i18n="heroDescription">
-      ՈւՁՀ մասնագետ և մամոգրաֆիստ։
-      Մասնագիտական գիտելիքների, փորձի և
-      պատասխանատու մոտեցման համադրություն՝
-      յուրաքանչյուր պացիենտի նկատմամբ։
-    </p>
-  </div>
+    <div class="hero-content">
+      <div class="hero-small" data-i18n="heroLabel">
+        ԲԺՇԿԱԿԱՆ ՄԱՍՆԱԳԻՏԱԿԱՆ ԷՋ
+      </div>
 
-  <div class="hero-image">
-    <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354364.jpg?v=1798211060" alt="Հերմինե Պողոսյան">
-  </div>
-</section>
+      <h1 data-i18n="name">Հերմինե Պողոսյան</h1>
 
-<section class="section" id="about">
-  <div class="section-title">
-    <span>ABOUT ME</span>
-    <h2 data-i18n="aboutTitle">Մասնագիտական գործունեություն</h2>
-    <div class="line"></div>
-  </div>
+      <h2 data-i18n="specialty">
+        Բժիշկ-ռադիոլոգ
+      </h2>
 
-  <div class="profile-grid">
-    <div>
-      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354365.jpg?v=1798211063" alt="Հերմինե Պողոսյան">
-    </div>
-
-    <div class="profile-text">
-      <h3>Հերմինե Պողոսյան</h3>
-
-      <p>
-        <strong data-i18n="profession">Մասնագիտություն՝</strong>
-        <span data-i18n="specialty">Բժիշկ-ռադիոլոգ</span>
+      <p class="hero-description" data-i18n="heroDescription">
+        ՈւՁՀ մասնագետ և մամոգրաֆիստ։ Մասնագիտական գործունեություն՝
+        ճառագայթային ախտորոշման ոլորտում։
       </p>
 
-      <p>
-        <strong data-i18n="position">Պաշտոն՝</strong>
-        <span data-i18n="positionValue">ՈւՁՀ մասնագետ / մամոգրաֆիստ</span>
-      </p>
-
-      <p data-i18n="profileDescription">
-        Մասնագիտական գործունեության ընթացքում աշխատել է
-        առաջատար բժշկական կենտրոններում՝ ձեռք բերելով փորձ
-        ճառագայթային և գերձայնային ախտորոշման ոլորտներում։
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="experience">
-  <div class="section-title">
-    <span>EXPERIENCE</span>
-    <h2 data-i18n="experienceTitle">Աշխատանքային փորձ</h2>
-    <div class="line"></div>
-  </div>
-
-  <div class="education-list">
-
-    <div class="info-card">
-      <h3><span class="year">2023-ից</span></h3>
-      <p data-i18n="work1">Ուիգմոր Կանանց և Երեխաների Հիվանդանոց</p>
-      <p data-i18n="radiologist">Բժիշկ-ռադիոլոգ</p>
+      <a href="#contact" class="hero-button" data-i18n="heroButton">
+        Կապ հաստատել
+      </a>
     </div>
 
-    <div class="info-card">
-      <h3><span class="year">2019-ից</span></h3>
-      <p data-i18n="work2">«Վարդանանց» նորարարական բժշկական կենտրոն</p>
-      <p data-i18n="sonographer">Բժիշկ-սոնոգրաֆիստ</p>
-    </div>
-
-    <div class="info-card">
-      <h3><span class="year">2016 – 2019</span></h3>
-      <p>«Մեդլայն» <span data-i18n="medicalCenter">բժշկական կենտրոն</span></p>
-      <p data-i18n="sonographer">Բժիշկ-սոնոգրաֆիստ</p>
-    </div>
-
-    <div class="info-card">
-      <h3><span class="year">2017 – 2018</span></h3>
-      <p>«Մեդլայն» <span data-i18n="medicalCenter">բժշկական կենտրոն</span></p>
-      <p data-i18n="mammographer">Բժիշկ-մամոգրաֆիստ</p>
+    <div class="hero-photo-wrap">
+      <img
+        class="hero-photo"
+        src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354364.jpg?v=1798211060"
+        alt="Հերմինե Պողոսյան"
+      >
     </div>
 
   </div>
 </section>
 
-<section class="section education" id="education">
-  <div class="section-title">
-    <span>EDUCATION</span>
-    <h2 data-i18n="educationTitle">Կրթություն և վերապատրաստումներ</h2>
-    <div class="line"></div>
-  </div>
+<!-- ABOUT -->
 
-  <div class="education-list">
+<section class="content-section about" id="about">
+  <div class="container">
 
-    <div class="info-card">
-      <h3><span class="year">2023</span></h3>
-      <p data-i18n="edu1">«Կրծքագեղձերի պատկերման հաշվետվությունների և տվյալների համակարգ»</p>
-      <p data-i18n="edu1Place">Ռադիոլոգիայի հայկական դպրոց</p>
+    <div class="section-heading">
+      <span>ABOUT</span>
+      <h2 data-i18n="aboutTitle">Իմ մասին</h2>
+      <div class="heading-line"></div>
     </div>
 
-    <div class="info-card">
-      <h3><span class="year">2019</span></h3>
-      <p data-i18n="edu2">«Գերձայնային ախտորոշման ժամանակակից հարցերը գինեկոլոգիայում, պերինատոլոգիայում և նեոնատոլոգիայում»</p>
-      <p data-i18n="university">Մխիթար Հերացու անվան Երևանի պետական բժշկական համալսարան</p>
-    </div>
+    <div class="about-grid">
 
-    <div class="info-card">
-      <h3><span class="year">2017</span></h3>
-      <p data-i18n="edu3">«Մամոգրաֆիայի արդի հարցեր»</p>
-      <p data-i18n="edu3Place">ԵՊԲՀ, Հայ-ամերիկյան բժշկական կենտրոն</p>
-    </div>
+      <img
+        class="about-image"
+        src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354365.jpg?v=1798211063"
+        alt="Հերմինե Պողոսյան"
+      >
 
-    <div class="info-card">
-      <h3><span class="year">2015 – 2016</span></h3>
-      <p data-i18n="edu4">«ՈՒՁՀ-ն օնկոլոգիայում»</p>
-      <p data-i18n="edu4Place">Պետրովի անվան Օնկոլոգիայի գիտահետազոտական ինստիտուտ, Սանկտ-Պետերբուրգ</p>
-    </div>
-
-    <div class="info-card">
-      <h3><span class="year">2014 – 2016</span></h3>
-      <p><strong data-i18n="residency">Կլինիկական օրդինատուրա</strong></p>
-      <p data-i18n="radiation">«Ճառագայթային ախտորոշում»</p>
-      <p data-i18n="university">Մխիթար Հերացու անվան Երևանի պետական բժշկական համալսարան</p>
-    </div>
-
-    <div class="info-card">
-      <h3><span class="year">2012 – 2014</span></h3>
-      <p><strong data-i18n="masters">Մագիստրատուրա</strong></p>
-      <p data-i18n="university">Մխիթար Հերացու անվան Երևանի պետական բժշկական համալսարան</p>
-    </div>
-
-    <div class="info-card">
-      <h3><span class="year">2007 – 2012</span></h3>
-      <p><strong data-i18n="generalMedicine">Ընդհանուր բժշկության ֆակուլտետ</strong></p>
-      <p data-i18n="qualification">Բժշկի որակավորում</p>
-      <p data-i18n="university">Մխիթար Հերացու անվան Երևանի պետական բժշկական համալսարան</p>
-    </div>
-
-  </div>
-</section>
-
-<!-- MOVING GALLERY WITH INFORMATION -->
-
-<section class="section gallery-section" id="gallery">
-
-  <div class="section-title">
-    <span>GALLERY</span>
-    <h2 data-i18n="galleryTitle">Լուսանկարներ</h2>
-    <div class="line"></div>
-  </div>
-
-  <div class="gallery-window">
-
-    <div class="gallery-track">
-
-      <!-- PHOTO 1 -->
-      <article class="gallery-card">
-        <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354383.jpg?v=1798211829" alt="Հերմինե Պողոսյան">
-        <div class="gallery-info">
-          <div class="small-title" data-i18n="galleryLabel">ՄԱՍՆԱԳԻՏԱԿԱՆ ԳՈՐԾՈՒՆԵՈՒԹՅՈՒՆ</div>
-          <h3 data-i18n="galleryHeading">Հերմինե Պողոսյան</h3>
-          <div class="gallery-line"></div>
-          <p data-i18n="galleryText1">Բժիշկ-ռադիոլոգ։ ՈւՁՀ մասնագետ և մամոգրաֆիստ։</p>
-        </div>
-      </article>
-
-      <!-- PHOTO 2 -->
-      <article class="gallery-card">
-        <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354384.jpg?v=1798211834" alt="Հերմինե Պողոսյան">
-        <div class="gallery-info">
-          <div class="small-title" data-i18n="galleryLabel">ՄԱՍՆԱԳԻՏԱԿԱՆ ԳՈՐԾՈՒՆԵՈՒԹՅՈՒՆ</div>
-          <h3 data-i18n="galleryHeading">Հերմինե Պողոսյան</h3>
-          <div class="gallery-line"></div>
-          <p data-i18n="galleryText2">Մասնագիտական փորձ և շարունակական զարգացում բժշկական ոլորտում։</p>
-        </div>
-      </article>
-
-      <!-- PHOTO 3 -->
-      <article class="gallery-card">
-        <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354385.jpg?v=1798211838" alt="Հերմինե Պողոսյան">
-        <div class="gallery-info">
-          <div class="small-title" data-i18n="galleryLabel">ՄԱՍՆԱԳԻՏԱԿԱՆ ԳՈՐԾՈՒՆԵՈՒԹՅՈՒՆ</div>
-          <h3 data-i18n="galleryHeading">Հերմինե Պողոսյան</h3>
-          <div class="gallery-line"></div>
-          <p data-i18n="galleryText3">Ուշադրություն, ճշգրտություն և հոգատար մոտեցում յուրաքանչյուր պացիենտին։</p>
-        </div>
-      </article>
-
-      <!-- PHOTO 4 -->
-      <article class="gallery-card">
-        <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354386.jpg?v=1798211843" alt="Հերմինե Պողոսյան">
-        <div class="gallery-info">
-          <div class="small-title" data-i18n="galleryLabel">ՄԱՍՆԱԳԻՏԱԿԱՆ ԳՈՐԾՈՒՆԵՈՒԹՅՈՒՆ</div>
-          <h3 data-i18n="galleryHeading">Հերմինե Պողոսյան</h3>
-          <div class="gallery-line"></div>
-          <p data-i18n="galleryText4">Ժամանակակից ախտորոշման ոլորտում մասնագիտական գործունեություն։</p>
-        </div>
-      </article>
-
-      <!-- DUPLICATE FOR SEAMLESS ANIMATION -->
-
-      <article class="gallery-card" aria-hidden="true">
-        <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354383.jpg?v=1798211829" alt="">
-        <div class="gallery-info">
-          <div class="small-title" data-i18n="galleryLabel">ՄԱՍՆԱԳԻՏԱԿԱՆ ԳՈՐԾՈՒՆԵՈՒԹՅՈՒՆ</div>
-          <h3 data-i18n="galleryHeading">Հերմինե Պողոսյան</h3>
-          <div class="gallery-line"></div>
-          <p data-i18n="galleryText1">Բժիշկ-ռադիոլոգ։ ՈւՁՀ մասնագետ և մամոգրաֆիստ։</p>
-        </div>
-      </article>
-
-      <article class="gallery-card" aria-hidden="true">
-        <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354384.jpg?v=1798211834" alt="">
-        <div class="gallery-info">
-          <div class="small-title" data-i18n="galleryLabel">ՄԱՍՆԱԳԻՏԱԿԱՆ ԳՈՐԾՈՒՆԵՈՒԹՅՈՒՆ</div>
-          <h3 data-i18n="galleryHeading">Հերմինե Պողոսյան</h3>
-          <div class="gallery-line"></div>
-          <p data-i18n="galleryText2">Մասնագիտական փորձ և շարունակական զարգացում բժշկական ոլորտում։</p>
-        </div>
-      </article>
-
-      <article class="gallery-card" aria-hidden="true">
-        <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354385.jpg?v=1798211838" alt="">
-        <div class="gallery-info">
-          <div class="small-title" data-i18n="galleryLabel">ՄԱՍՆԱԳԻՏԱԿԱՆ ԳՈՐԾՈՒՆԵՈՒԹՅՈՒՆ</div>
-          <h3 data-i18n="galleryHeading">Հերմինե Պողոսյան</h3>
-          <div class="gallery-line"></div>
-          <p data-i18n="galleryText3">Ուշադրություն, ճշգրտություն և հոգատար մոտեցում յուրաքանչյուր պացիենտին։</p>
-        </div>
-      </article>
-
-      <article class="gallery-card" aria-hidden="true">
-        <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354386.jpg?v=1798211843" alt="">
-        <div class="gallery-info">
-          <div class="small-title" data-i18n="galleryLabel">ՄԱՍՆԱԳԻՏԱԿԱՆ ԳՈՐԾՈՒՆԵՈՒԹՅՈՒՆ</div>
-          <h3 data-i18n="galleryHeading">Հերմինե Պողոսյան</h3>
-          <div class="gallery-line"></div>
-          <p data-i18n="galleryText4">Ժամանակակից ախտորոշման ոլորտում մասնագիտական գործունեություն։</p>
-        </div>
-      </article>
+      <div class="about-text">
+        <h3 data-i18n="aboutHeading">Հերմինե Պողոսյան</h3>
+        <p data-i18n="aboutText">
+          Բժիշկ-ռադիոլոգ, ՈւՁՀ մասնագետ և մամոգրաֆիստ։
+          Մասնագիտական գործունեության ընթացքում աշխատել է
+          տարբեր բժշկական կենտրոններում՝ իրականացնելով
+          գերձայնային և մամոգրաֆիկ հետազոտություններ։
+          Կարևորում է մասնագիտական զարգացումը, ճշգրիտ
+          ախտորոշումն ու պացիենտների նկատմամբ ուշադիր մոտեցումը։
+        </p>
+      </div>
 
     </div>
   </div>
 </section>
 
-<section class="section contact" id="contact">
-  <div class="section-title">
-    <span>CONTACT</span>
-    <h2 data-i18n="contactTitle">Կապ</h2>
-    <div class="line"></div>
-  </div>
+<!-- EXPERIENCE -->
 
-  <div class="contact-card">
-    <p><strong data-i18n="phoneLabel">Հեռախոսահամար</strong></p>
-    <p><a href="tel:+37412345678">+374 12 345 678</a></p>
+<section class="content-section experience" id="experience">
+  <div class="container">
 
-    <p><strong data-i18n="addressLabel">Հասցե</strong></p>
-    <p data-i18n="address">Հրաչյա Ներսիսյան 10/7</p>
+    <div class="section-heading">
+      <span>EXPERIENCE</span>
+      <h2 data-i18n="experienceTitle">Աշխատանքային փորձ</h2>
+      <div class="heading-line"></div>
+    </div>
 
-    <a class="social" href="https://www.instagram.com/dr.hermine_poghosyan/" target="_blank" rel="noopener">
-      Instagram · @dr.hermine_poghosyan
-    </a>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-date">2023 — <span data-i18n="present">մինչ օրս</span></div>
+        <h3 data-i18n="job1">Ուիգմոր Կանանց և Երեխաների Հիվանդանոց</h3>
+        <p data-i18n="job1role">Բժիշկ-ռադիոլոգ</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">2019 — <span data-i18n="present">մինչ օրս</span></div>
+        <h3 data-i18n="job2">«Վարդանանց» նորարարական բժշկական կենտրոն</h3>
+        <p data-i18n="job2role">Բժիշկ-սոնոգրաֆիստ</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">2016 — 2019</div>
+        <h3 data-i18n="job3">«Մեդլայն» բժշկական կենտրոն</h3>
+        <p data-i18n="job3role">Բժիշկ-սոնոգրաֆիստ</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">2017 — 2018</div>
+        <h3 data-i18n="job4">«Մեդլայն» բժշկական կենտրոն</h3>
+        <p data-i18n="job4role">Բժիշկ-մամոգրաֆիստ</p>
+      </div>
+
+    </div>
   </div>
 </section>
 
-<footer data-i18n="footer">
-  © 2026 Հերմինե Պողոսյան · Բժիշկ-ռադիոլոգ
+<!-- EDUCATION -->
+
+<section class="content-section education" id="education">
+  <div class="container">
+
+    <div class="section-heading">
+      <span>EDUCATION</span>
+      <h2 data-i18n="educationTitle">Կրթություն և վերապատրաստումներ</h2>
+      <div class="heading-line"></div>
+    </div>
+
+    <div class="education-grid">
+
+      <div class="education-card">
+        <div class="education-year">2023</div>
+        <h3 data-i18n="edu1">Կրծքագեղձերի պատկերման հաշվետվությունների և տվյալների համակարգ</h3>
+        <p data-i18n="edu1place">Ռադիոլոգիայի հայկական դպրոց</p>
+      </div>
+
+      <div class="education-card">
+        <div class="education-year">2019</div>
+        <h3 data-i18n="edu2">Գերձայնային ախտորոշման ժամանակակից հարցերը գինեկոլոգիայում, պերինատոլոգիայում և նեոնատոլոգիայում</h3>
+        <p data-i18n="edu2place">Մխիթար Հերացու անվան Երևանի Պետական Բժշկական Համալսարան</p>
+      </div>
+
+      <div class="education-card">
+        <div class="education-year">2017</div>
+        <h3 data-i18n="edu3">Մամոգրաֆիայի արդի հարցեր</h3>
+        <p data-i18n="edu3place">ԵՊԲՀ, Հայ-Ամերիկյան բժշկական կենտրոն</p>
+      </div>
+
+      <div class="education-card">
+        <div class="education-year">2015 — 2016</div>
+        <h3 data-i18n="edu4">ՈՒՁՀ-ն օնկոլոգիայում</h3>
+        <p data-i18n="edu4place">Պետրովի անվան Օնկոլոգիայի գիտահետազոտական ինստիտուտ, Սանկտ-Պետերբուրգ</p>
+      </div>
+
+      <div class="education-card">
+        <div class="education-year">2014 — 2016</div>
+        <h3 data-i18n="edu5">Կլինիկական օրդինատուրա՝ «Ճառագայթային ախտորոշում»</h3>
+        <p data-i18n="edu5place">Երևանի պետական բժշկական համալսարան</p>
+      </div>
+
+      <div class="education-card">
+        <div class="education-year">2012 — 2014</div>
+        <h3 data-i18n="edu6">Մագիստրատուրա</h3>
+        <p data-i18n="edu6place">Երևանի պետական բժշկական համալսարան</p>
+      </div>
+
+      <div class="education-card">
+        <div class="education-year">2007 — 2012</div>
+        <h3 data-i18n="edu7">Ընդհանուր բժշկության ֆակուլտետ, բժշկի որակավորում</h3>
+        <p data-i18n="edu7place">Երևանի պետական բժշկական համալսարան</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+
+<section class="content-section gallery" id="gallery">
+  <div class="container">
+
+    <div class="section-heading">
+      <span>GALLERY</span>
+      <h2 data-i18n="galleryTitle">Լուսանկարներ</h2>
+      <div class="heading-line"></div>
+    </div>
+
+    <div class="gallery-grid">
+
+      <div class="gallery-item">
+        <img
+          src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354383.jpg?v=1798211829"
+          alt="Հերմինե Պողոսյան"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354384.jpg?v=1798211834"
+          alt="Հերմինե Պողոսյան"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354385.jpg?v=1798211838"
+          alt="Հերմինե Պողոսյան"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354386.jpg?v=1798211843"
+          alt="Հերմինե Պողոսյան"
+          loading="lazy"
+        >
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="content-section contact" id="contact">
+  <div class="container">
+
+    <div class="section-heading">
+      <span>CONTACT</span>
+      <h2 data-i18n="contactTitle">Կապ</h2>
+      <div class="heading-line"></div>
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="contact-card">
+        <div class="contact-icon">☎</div>
+        <h3 data-i18n="phoneTitle">Հեռախոս</h3>
+        <a href="tel:+37412345678">+374 12 345 678</a>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">⌖</div>
+        <h3 data-i18n="addressTitle">Հասցե</h3>
+        <p data-i18n="address">Հրաչյա Ներսիսյան 10/7</p>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">◎</div>
+        <h3>Instagram</h3>
+        <a href="https://www.instagram.com/dr.hermine_poghosyan/"
+           target="_blank" rel="noopener">
+          @dr.hermine_poghosyan
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-name">Hermine Poghosyan</div>
+    <p data-i18n="footerText">Բժիշկ-ռադիոլոգ · ՈւՁՀ մասնագետ · Մամոգրաֆիստ</p>
+    <p>© <span id="year"></span> Hermine Poghosyan. All rights reserved.</p>
+  </div>
 </footer>
 
 <script>
 const translations = {
 
 hy: {
-navAbout:"Իմ մասին",
-navExperience:"Փորձ",
-navEducation:"Կրթություն",
-navGallery:"Լուսանկարներ",
-navContact:"Կապ",
-eyebrow:"ԲԺՇԿՈՒԹՅՈՒՆ · ՄԱՍՆԱԳԻՏՈՒԹՅՈՒՆ · ՀՈԳԱՏԱՐՈՒԹՅՈՒՆ",
-specialty:"Բժիշկ-ռադիոլոգ",
-heroDescription:"ՈւՁՀ մասնագետ և մամոգրաֆիստ։ Մասնագիտական գիտելիքների, փորձի և պատասխանատու մոտեցման համադրություն՝ յուրաքանչյուր պացիենտի նկատմամբ։",
-aboutTitle:"Մասնագիտական գործունեություն",
-profession:"Մասնագիտություն՝",
-position:"Պաշտոն՝",
-positionValue:"ՈւՁՀ մասնագետ / մամոգրաֆիստ",
-profileDescription:"Մասնագիտական գործունեության ընթացքում աշխատել է առաջատար բժշկական կենտրոններում՝ ձեռք բերելով փորձ ճառագայթային և գերձայնային ախտորոշման ոլորտներում։",
-experienceTitle:"Աշխատանքային փորձ",
-work1:"Ուիգմոր Կանանց և Երեխաների Հիվանդանոց",
-work2:"«Վարդանանց» նորարարական բժշկական կենտրոն",
-radiologist:"Բժիշկ-ռադիոլոգ",
-sonographer:"Բժիշկ-սոնոգրաֆիստ",
-mammographer:"Բժիշկ-մամոգրաֆիստ",
-medicalCenter:"բժշկական կենտրոն",
-educationTitle:"Կրթություն և վերապատրաստումներ",
-edu1:"«Կրծքագեղձերի պատկերման հաշվետվությունների և տվյալների համակարգ»",
-edu1Place:"Ռադիոլոգիայի հայկական դպրոց",
-edu2:"«Գերձայնային ախտորոշման ժամանակակից հարցերը գինեկոլոգիայում, պերինատոլոգիայում և նեոնատոլոգիայում»",
-university:"Մխիթար Հերացու անվան Երևանի պետական բժշկական համալսարան",
-edu3:"«Մամոգրաֆիայի արդի հարցեր»",
-edu3Place:"ԵՊԲՀ, Հայ-ամերիկյան բժշկական կենտրոն",
-edu4:"«ՈՒՁՀ-ն օնկոլոգիայում»",
-edu4Place:"Պետրովի անվան Օնկոլոգիայի գիտահետազոտական ինստիտուտ, Սանկտ-Պետերբուրգ",
-residency:"Կլինիկական օրդինատուրա",
-radiation:"«Ճառագայթային ախտորոշում»",
-masters:"Մագիստրատուրա",
-generalMedicine:"Ընդհանուր բժշկության ֆակուլտետ",
-qualification:"Բժշկի որակավորում",
-galleryTitle:"Լուսանկարներ",
-galleryLabel:"ՄԱՍՆԱԳԻՏԱԿԱՆ ԳՈՐԾՈՒՆԵՈՒԹՅՈՒՆ",
-galleryHeading:"Հերմինե Պողոսյան",
-galleryText1:"Բժիշկ-ռադիոլոգ։ ՈւՁՀ մասնագետ և մամոգրաֆիստ։",
-galleryText2:"Մասնագիտական փորձ և շարունակական զարգացում բժշկական ոլորտում։",
-galleryText3:"Ուշադրություն, ճշգրտություն և հոգատար մոտեցում յուրաքանչյուր պացիենտին։",
-galleryText4:"Ժամանակակից ախտորոշման ոլորտում մասնագիտական գործունեություն։",
-contactTitle:"Կապ",
-phoneLabel:"Հեռախոսահամար",
-addressLabel:"Հասցե",
-address:"Հրաչյա Ներսիսյան 10/7",
-footer:"© 2026 Հերմինե Պողոսյան · Բժիշկ-ռադիոլոգ"
+  navAbout:"Իմ մասին",
+  navExperience:"Փորձ",
+  navEducation:"Կրթություն",
+  navGallery:"Լուսանկարներ",
+  navContact:"Կապ",
+
+  heroLabel:"ԲԺՇԿԱԿԱՆ ՄԱՍՆԱԳԻՏԱԿԱՆ ԷՋ",
+  name:"Հերմինե Պողոսյան",
+  specialty:"Բժիշկ-ռադիոլոգ",
+  heroDescription:"ՈւՁՀ մասնագետ և մամոգրաֆիստ։ Մասնագիտական գործունեություն՝ ճառագայթային ախտորոշման ոլորտում։",
+  heroButton:"Կապ հաստատել",
+
+  aboutTitle:"Իմ մասին",
+  aboutHeading:"Հերմինե Պողոսյան",
+  aboutText:"Բժիշկ-ռադիոլոգ, ՈւՁՀ մասնագետ և մամոգրաֆիստ։ Մասնագիտական գործունեության ընթացքում աշխատել է տարբեր բժշկական կենտրոններում՝ իրականացնելով գերձայնային և մամոգրաֆիկ հետազոտություններ։ Կարևորում է մասնագիտական զարգացումը, ճշգրիտ ախտորոշումն ու պացիենտների նկատմամբ ուշադիր մոտեցումը։",
+
+  experienceTitle:"Աշխատանքային փորձ",
+  present:"մինչ օրս",
+  job1:"Ուիգմոր Կանանց և Երեխաների Հիվանդանոց",
+  job1role:"Բժիշկ-ռադիոլոգ",
+  job2:"«Վարդանանց» նորարարական բժշկական կենտրոն",
+  job2role:"Բժիշկ-սոնոգրաֆիստ",
+  job3:"«Մեդլայն» բժշկական կենտրոն",
+  job3role:"Բժիշկ-սոնոգրաֆիստ",
+  job4:"«Մեդլայն» բժշկական կենտրոն",
+  job4role:"Բժիշկ-մամոգրաֆիստ",
+
+  educationTitle:"Կրթություն և վերապատրաստումներ",
+  edu1:"Կրծքագեղձերի պատկերման հաշվետվությունների և տվյալների համակարգ",
+  edu1place:"Ռադիոլոգիայի հայկական դպրոց",
+  edu2:"Գերձայնային ախտորոշման ժամանակակից հարցերը գինեկոլոգիայում, պերինատոլոգիայում և նեոնատոլոգիայում",
+  edu2place:"Մխիթար Հերացու անվան Երևանի Պետական Բժշկական Համալսարան",
+  edu3:"Մամոգրաֆիայի արդի հարցեր",
+  edu3place:"ԵՊԲՀ, Հայ-Ամերիկյան բժշկական կենտրոն",
+  edu4:"ՈՒՁՀ-ն օնկոլոգիայում",
+  edu4place:"Պետրովի անվան Օնկոլոգիայի գիտահետազոտական ինստիտուտ, Սանկտ-Պետերբուրգ",
+  edu5:"Կլինիկական օրդինատուրա՝ «Ճառագայթային ախտորոշում»",
+  edu5place:"Երևանի պետական բժշկական համալսարան",
+  edu6:"Մագիստրատուրա",
+  edu6place:"Երևանի պետական բժշկական համալսարան",
+  edu7:"Ընդհանուր բժշկության ֆակուլտետ, բժշկի որակավորում",
+  edu7place:"Երևանի պետական բժշկական համալսարան",
+
+  galleryTitle:"Լուսանկարներ",
+  contactTitle:"Կապ",
+  phoneTitle:"Հեռախոս",
+  addressTitle:"Հասցե",
+  address:"Հրաչյա Ներսիսյան 10/7",
+  footerText:"Բժիշկ-ռադիոլոգ · ՈւՁՀ մասնագետ · Մամոգրաֆիստ"
 },
 
 ru: {
-navAbout:"Обо мне",
-navExperience:"Опыт",
-navEducation:"Образование",
-navGallery:"Фотографии",
-navContact:"Контакты",
-eyebrow:"МЕДИЦИНА · ПРОФЕССИОНАЛИЗМ · ЗАБОТА",
-specialty:"Врач-рентгенолог",
-heroDescription:"Специалист УЗИ и маммографии. Сочетание профессиональных знаний, опыта и ответственного подхода к каждому пациенту.",
-aboutTitle:"Профессиональная деятельность",
-profession:"Специальность:",
-position:"Должность:",
-positionValue:"Специалист УЗИ / маммографист",
-profileDescription:"В течение профессиональной деятельности работала в ведущих медицинских центрах, приобретая опыт в области лучевой и ультразвуковой диагностики.",
-experienceTitle:"Опыт работы",
-work1:"Больница для женщин и детей Wigmore",
-work2:"Инновационный медицинский центр «Вардананц»",
-radiologist:"Врач-рентгенолог",
-sonographer:"Врач-сонографист",
-mammographer:"Врач-маммографист",
-medicalCenter:"медицинский центр",
-educationTitle:"Образование и повышение квалификации",
-edu1:"«Система отчетности и данных визуализации молочных желез»",
-edu1Place:"Армянская школа радиологии",
-edu2:"«Современные вопросы ультразвуковой диагностики в гинекологии, перинатологии и неонатологии»",
-university:"Ереванский государственный медицинский университет имени Мхитара Гераци",
-edu3:"«Актуальные вопросы маммографии»",
-edu3Place:"ЕГМУ, Армяно-американский медицинский центр",
-edu4:"«УЗИ в онкологии»",
-edu4Place:"Научно-исследовательский институт онкологии имени Петрова, Санкт-Петербург",
-residency:"Клиническая ординатура",
-radiation:"«Лучевая диагностика»",
-masters:"Магистратура",
-generalMedicine:"Факультет общей медицины",
-qualification:"Квалификация врача",
-galleryTitle:"Фотографии",
-galleryLabel:"ПРОФЕССИОНАЛЬНАЯ ДЕЯТЕЛЬНОСТЬ",
-galleryHeading:"Эрмине Погосян",
-galleryText1:"Врач-рентгенолог. Специалист УЗИ и маммографии.",
-galleryText2:"Профессиональный опыт и постоянное развитие в медицине.",
-galleryText3:"Внимание, точность и заботливое отношение к каждому пациенту.",
-galleryText4:"Профессиональная деятельность в области современной диагностики.",
-contactTitle:"Контакты",
-phoneLabel:"Телефон",
-addressLabel:"Адрес",
-address:"Улица Грачья Нерсисяна 10/7",
-footer:"© 2026 Эрмине Погосян · Врач-рентгенолог"
+  navAbout:"Обо мне",
+  navExperience:"Опыт",
+  navEducation:"Образование",
+  navGallery:"Фотографии",
+  navContact:"Контакты",
+
+  heroLabel:"ПРОФЕССИОНАЛЬНАЯ МЕДИЦИНСКАЯ СТРАНИЦА",
+  name:"Гермина Погосян",
+  specialty:"Врач-рентгенолог",
+  heroDescription:"Специалист УЗИ и маммографии. Профессиональная деятельность в области лучевой диагностики.",
+  heroButton:"Связаться",
+
+  aboutTitle:"Обо мне",
+  aboutHeading:"Гермина Погосян",
+  aboutText:"Врач-рентгенолог, специалист УЗИ и маммографии. В ходе профессиональной деятельности работала в различных медицинских центрах, проводя ультразвуковые и маммографические исследования. Уделяет внимание профессиональному развитию, точной диагностике и внимательному отношению к пациентам.",
+
+  experienceTitle:"Опыт работы",
+  present:"по настоящее время",
+  job1:"Больница Wigmore для женщин и детей",
+  job1role:"Врач-рентгенолог",
+  job2:"Инновационный медицинский центр «Вардананц»",
+  job2role:"Врач-сонографист",
+  job3:"Медицинский центр «Медлайн»",
+  job3role:"Врач-сонографист",
+  job4:"Медицинский центр «Медлайн»",
+  job4role:"Врач-маммолог",
+
+  educationTitle:"Образование и повышение квалификации",
+  edu1:"Система отчетности и данных визуализации молочных желез",
+  edu1place:"Армянская школа радиологии",
+  edu2:"Современные вопросы ультразвуковой диагностики в гинекологии, перинатологии и неонатологии",
+  edu2place:"Ереванский государственный медицинский университет имени Мхитара Гераци",
+  edu3:"Актуальные вопросы маммографии",
+  edu3place:"ЕГМУ, Армяно-Американский медицинский центр",
+  edu4:"УЗИ в онкологии",
+  edu4place:"Научно-исследовательский институт онкологии имени Петрова, Санкт-Петербург",
+  edu5:"Клиническая ординатура по лучевой диагностике",
+  edu5place:"Ереванский государственный медицинский университет",
+  edu6:"Магистратура",
+  edu6place:"Ереванский государственный медицинский университет",
+  edu7:"Факультет общей медицины, квалификация врача",
+  edu7place:"Ереванский государственный медицинский университет",
+
+  galleryTitle:"Фотографии",
+  contactTitle:"Контакты",
+  phoneTitle:"Телефон",
+  addressTitle:"Адрес",
+  address:"Улица Грачья Нерсисяна 10/7",
+  footerText:"Врач-рентгенолог · Специалист УЗИ · Маммография"
 },
 
 en: {
-navAbout:"About me",
-navExperience:"Experience",
-navEducation:"Education",
-navGallery:"Gallery",
-navContact:"Contact",
-eyebrow:"MEDICINE · EXPERTISE · CARE",
-specialty:"Radiologist",
-heroDescription:"Ultrasound specialist and mammographer. A combination of professional knowledge, experience and a responsible approach to every patient.",
-aboutTitle:"Professional Profile",
-profession:"Specialty:",
-position:"Position:",
-positionValue:"Ultrasound Specialist / Mammographer",
-profileDescription:"Throughout her professional career, she has worked at leading medical centers, gaining experience in radiology and ultrasound diagnostics.",
-experienceTitle:"Work Experience",
-work1:"Wigmore Women and Children’s Hospital",
-work2:"Vardanants Innovative Medical Center",
-radiologist:"Radiologist",
-sonographer:"Sonographer",
-mammographer:"Mammographer",
-medicalCenter:"Medical Center",
-educationTitle:"Education and Training",
-edu1:"Breast Imaging Reporting and Data System",
-edu1Place:"Armenian School of Radiology",
-edu2:"Modern Issues of Ultrasound Diagnostics in Gynecology, Perinatology and Neonatology",
-university:"Yerevan State Medical University after Mkhitar Heratsi",
-edu3:"Current Issues in Mammography",
-edu3Place:"YSMU, Armenian-American Medical Center",
-edu4:"Ultrasound in Oncology",
-edu4Place:"Petrov Research Institute of Oncology, Saint Petersburg",
-residency:"Clinical Residency",
-radiation:"Radiation Diagnostics",
-masters:"Master's Degree",
-generalMedicine:"Faculty of General Medicine",
-qualification:"Medical Qualification",
-galleryTitle:"Gallery",
-galleryLabel:"PROFESSIONAL EXPERIENCE",
-galleryHeading:"Hermine Poghosyan",
-galleryText1:"Radiologist. Ultrasound specialist and mammographer.",
-galleryText2:"Professional experience and continuous development in medicine.",
-galleryText3:"Attention, precision and a caring approach to every patient.",
-galleryText4:"Professional work in the field of modern diagnostics.",
-contactTitle:"Contact",
-phoneLabel:"Phone number",
-addressLabel:"Address",
-address:"10/7 Hrachya Nersisyan Street",
-footer:"© 2026 Hermine Poghosyan · Radiologist"
+  navAbout:"About",
+  navExperience:"Experience",
+  navEducation:"Education",
+  navGallery:"Gallery",
+  navContact:"Contact",
+
+  heroLabel:"PROFESSIONAL MEDICAL PROFILE",
+  name:"Hermine Poghosyan",
+  specialty:"Radiologist",
+  heroDescription:"Ultrasound specialist and mammography specialist. Professional experience in the field of diagnostic imaging.",
+  heroButton:"Get in touch",
+
+  aboutTitle:"About Me",
+  aboutHeading:"Hermine Poghosyan",
+  aboutText:"Radiologist, ultrasound and mammography specialist. Throughout her professional career, she has worked in various medical centers, performing ultrasound and mammographic examinations. She values professional development, accurate diagnosis and attentive patient care.",
+
+  experienceTitle:"Professional Experience",
+  present:"Present",
+  job1:"Wigmore Women and Children’s Hospital",
+  job1role:"Radiologist",
+  job2:"Vardanants Innovative Medical Center",
+  job2role:"Sonographer",
+  job3:"Medline Medical Center",
+  job3role:"Sonographer",
+  job4:"Medline Medical Center",
+  job4role:"Mammography Specialist",
+
+  educationTitle:"Education and Training",
+  edu1:"Breast Imaging Reporting and Data System",
+  edu1place:"Armenian School of Radiology",
+  edu2:"Modern Issues of Ultrasound Diagnostics in Gynecology, Perinatology and Neonatology",
+  edu2place:"Yerevan State Medical University after Mkhitar Heratsi",
+  edu3:"Current Issues in Mammography",
+  edu3place:"YSMU, Armenian-American Medical Center",
+  edu4:"Ultrasound in Oncology",
+  edu4place:"Petrov Research Institute of Oncology, Saint Petersburg",
+  edu5:"Clinical Residency in Radiology",
+  edu5place:"Yerevan State Medical University",
+  edu6:"Master's Degree",
+  edu6place:"Yerevan State Medical University",
+  edu7:"Faculty of General Medicine, Medical Qualification",
+  edu7place:"Yerevan State Medical University",
+
+  galleryTitle:"Gallery",
+  contactTitle:"Contact",
+  phoneTitle:"Phone",
+  addressTitle:"Address",
+  address:"10/7 Hrachya Nersisyan Street",
+  footerText:"Radiologist · Ultrasound Specialist · Mammography"
 }
 
 };
 
 const languageSelect = document.getElementById("languageSelect");
 
-function setLanguage(lang) {
-  const dictionary = translations[lang];
-  if (!dictionary) return;
+function changeLanguage(language) {
+  const selected = translations[language] || translations.hy;
 
-  document.documentElement.lang = lang;
+  document.documentElement.lang = language;
 
   document.querySelectorAll("[data-i18n]").forEach(element => {
-    const key = element.dataset.i18n;
-    if (dictionary[key]) {
-      element.textContent = dictionary[key];
+    const key = element.getAttribute("data-i18n");
+
+    if (selected[key] !== undefined) {
+      element.textContent = selected[key];
     }
   });
 
   try {
-    localStorage.setItem("hermineLanguage",lang);
-  } catch(e) {}
+    localStorage.setItem("hermine-language", language);
+  } catch (error) {
+    // Language still works if browser storage is unavailable.
+  }
 }
 
-languageSelect.addEventListener("change",function() {
-  setLanguage(this.value);
+languageSelect.addEventListener("change", function() {
+  changeLanguage(this.value);
 });
 
 let savedLanguage = "hy";
 
 try {
-  savedLanguage = localStorage.getItem("hermineLanguage") || "hy";
-} catch(e) {}
+  savedLanguage = localStorage.getItem("hermine-language") || "hy";
+} catch (error) {
+  savedLanguage = "hy";
+}
+
+if (!translations[savedLanguage]) {
+  savedLanguage = "hy";
+}
 
 languageSelect.value = savedLanguage;
-setLanguage(savedLanguage);
+changeLanguage(savedLanguage);
 
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>
