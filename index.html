@@ -15,7 +15,6 @@
 :root {
   --cream:#fbf5f2;
   --pink:#f4e5e5;
-  --pink-light:#fffaf8;
   --rose:#c28f98;
   --dark:#493b40;
   --muted:#817178;
@@ -35,17 +34,13 @@ html {
 }
 
 body {
-  font-family:'Noto Sans Armenian', sans-serif;
+  font-family:'Noto Sans Armenian',sans-serif;
   background:var(--cream);
   color:var(--dark);
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
   text-rendering:optimizeLegibility;
-}
-
-button, select, input {
-  font-family:inherit;
 }
 
 a {
@@ -59,7 +54,7 @@ img {
 }
 
 .container {
-  width:min(1160px, 90%);
+  width:min(1160px,90%);
   margin:auto;
 }
 
@@ -86,7 +81,6 @@ header {
   font-family:'Playfair Display',serif;
   font-size:24px;
   font-weight:600;
-  color:var(--dark);
   white-space:nowrap;
 }
 
@@ -111,7 +105,7 @@ header {
   color:var(--rose);
 }
 
-/* LANGUAGE SELECTOR */
+/* LANGUAGE */
 
 .language-box {
   position:relative;
@@ -130,13 +124,10 @@ header {
   font-size:13px;
   font-weight:700;
   line-height:1.5;
-  letter-spacing:0;
   outline:none;
   cursor:pointer;
   min-width:112px;
-  box-shadow:0 3px 12px rgba(120,80,90,.06);
   -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
 }
 
 .language-box:after {
@@ -150,15 +141,10 @@ header {
   pointer-events:none;
 }
 
-.language-select:focus {
-  border-color:var(--rose);
-}
-
 .language-select option {
   font-family:'Noto Sans Armenian',sans-serif;
   background:#fffaf8;
   color:#493b40;
-  font-size:14px;
 }
 
 /* HERO */
@@ -189,9 +175,7 @@ header {
   font-size:clamp(34px,5vw,57px);
   line-height:1.35;
   font-weight:700;
-  color:var(--dark);
   margin-bottom:15px;
-  overflow-wrap:break-word;
 }
 
 .hero h2 {
@@ -252,7 +236,7 @@ header {
   background:#f2e4e2;
 }
 
-/* GENERAL SECTIONS */
+/* SECTIONS */
 
 section.content-section {
   padding:90px 0;
@@ -273,7 +257,6 @@ section.content-section {
 }
 
 .section-heading h2 {
-  color:var(--dark);
   font-size:29px;
   font-weight:700;
   line-height:1.6;
@@ -310,7 +293,6 @@ section.content-section {
 .about-text h3 {
   font-size:24px;
   margin-bottom:20px;
-  color:var(--dark);
 }
 
 .about-text p {
@@ -416,32 +398,81 @@ section.content-section {
   line-height:1.9;
 }
 
-/* GALLERY - STATIC IMAGES */
+/* GALLERY - PHOTO + INFORMATION */
 
 .gallery {
   background:var(--cream);
-}
-
-.gallery-grid {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:18px;
-}
-
-.gallery-item {
-  background:#fffaf8;
-  padding:9px;
-  border:1px solid var(--line);
-  border-radius:13px;
   overflow:hidden;
 }
 
-.gallery-item img {
-  width:100%;
-  height:300px;
+.gallery-track {
+  display:flex;
+  width:max-content;
+  gap:20px;
+  animation:galleryMove 38s linear infinite;
+}
+
+.gallery-track:hover {
+  animation-play-state:paused;
+}
+
+.gallery-card {
+  width:560px;
+  min-height:260px;
+  display:flex;
+  align-items:stretch;
+  gap:20px;
+  padding:12px;
+  background:#fffaf8;
+  border:1px solid var(--line);
+  border-radius:14px;
+  box-shadow:0 8px 25px rgba(100,65,75,.05);
+}
+
+.gallery-card img {
+  width:43%;
+  min-width:43%;
+  height:240px;
   object-fit:cover;
-  border-radius:8px;
+  border-radius:9px;
   background:#f2e4e2;
+}
+
+.gallery-info {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:12px 12px 12px 0;
+}
+
+.gallery-info span {
+  color:var(--rose);
+  font-family:'Playfair Display',serif;
+  font-size:12px;
+  letter-spacing:2px;
+  margin-bottom:12px;
+}
+
+.gallery-info h3 {
+  font-size:17px;
+  line-height:1.8;
+  margin-bottom:10px;
+}
+
+.gallery-info p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+
+@keyframes galleryMove {
+  from {
+    transform:translateX(0);
+  }
+  to {
+    transform:translateX(-50%);
+  }
 }
 
 /* CONTACT */
@@ -503,7 +534,7 @@ footer {
   text-align:center;
 }
 
-footer .footer-name {
+.footer-name {
   font-family:'Playfair Display',serif;
   font-size:23px;
   margin-bottom:9px;
@@ -534,12 +565,12 @@ footer p {
     height:430px;
   }
 
-  .gallery-grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
+  .gallery-card {
+    width:470px;
   }
 
-  .gallery-item img {
-    height:300px;
+  .gallery-card img {
+    height:220px;
   }
 }
 
@@ -552,7 +583,7 @@ footer p {
   }
 
   .logo {
-    font-size:21px;
+    font-size:19px;
   }
 
   .nav-links {
@@ -622,17 +653,34 @@ footer p {
     grid-template-columns:1fr;
   }
 
-  .gallery-grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:11px;
+  .gallery-card {
+    width:min(88vw,470px);
+    min-height:190px;
+    gap:12px;
   }
 
-  .gallery-item {
-    padding:6px;
+  .gallery-card img {
+    width:40%;
+    min-width:40%;
+    height:185px;
   }
 
-  .gallery-item img {
-    height:220px;
+  .gallery-info {
+    padding:8px 7px 8px 0;
+  }
+
+  .gallery-info h3 {
+    font-size:14px;
+  }
+
+  .gallery-info p {
+    font-size:11px;
+    line-height:1.8;
+  }
+
+  .gallery-info span {
+    font-size:10px;
+    margin-bottom:7px;
   }
 
   .contact-grid {
@@ -641,12 +689,26 @@ footer p {
 }
 
 @media(max-width:380px) {
-  .gallery-item img {
-    height:175px;
+  .gallery-card {
+    width:88vw;
+  }
+
+  .gallery-card img {
+    height:165px;
   }
 
   .hero-photo {
     height:350px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .gallery-track {
+    animation:none;
+  }
+
+  html {
+    scroll-behavior:auto;
   }
 }
 </style>
@@ -682,8 +744,6 @@ footer p {
 
 <main>
 
-<!-- HERO -->
-
 <section class="hero" id="home">
   <div class="container hero-grid">
 
@@ -694,9 +754,7 @@ footer p {
 
       <h1 data-i18n="name">Հերմինե Պողոսյան</h1>
 
-      <h2 data-i18n="specialty">
-        Բժիշկ-ռադիոլոգ
-      </h2>
+      <h2 data-i18n="specialty">Բժիշկ-ռադիոլոգ</h2>
 
       <p class="hero-description" data-i18n="heroDescription">
         ՈւՁՀ մասնագետ և մամոգրաֆիստ։ Մասնագիտական գործունեություն՝
@@ -718,8 +776,6 @@ footer p {
 
   </div>
 </section>
-
-<!-- ABOUT -->
 
 <section class="content-section about" id="about">
   <div class="container">
@@ -753,8 +809,6 @@ footer p {
     </div>
   </div>
 </section>
-
-<!-- EXPERIENCE -->
 
 <section class="content-section experience" id="experience">
   <div class="container">
@@ -794,8 +848,6 @@ footer p {
     </div>
   </div>
 </section>
-
-<!-- EDUCATION -->
 
 <section class="content-section education" id="education">
   <div class="container">
@@ -861,49 +913,94 @@ footer p {
 
     <div class="section-heading">
       <span>GALLERY</span>
-      <h2 data-i18n="galleryTitle">Լուսանկարներ</h2>
+      <h2 data-i18n="galleryTitle">Մասնագիտական գործունեություն</h2>
       <div class="heading-line"></div>
     </div>
 
-    <div class="gallery-grid">
+    <div style="overflow:hidden;width:100%;">
 
-      <div class="gallery-item">
-        <img
-          src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354383.jpg?v=1798211829"
-          alt="Հերմինե Պողոսյան"
-          loading="lazy"
-        >
+      <div class="gallery-track">
+
+        <!-- FIRST SET -->
+
+        <article class="gallery-card">
+          <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354383.jpg?v=1798211829" alt="Հերմինե Պողոսյան">
+          <div class="gallery-info">
+            <span data-i18n="galleryLabel">PROFESSIONAL MOMENTS</span>
+            <h3 data-i18n="galleryTitle1">Մասնագիտական գործունեություն</h3>
+            <p data-i18n="galleryText1">Բժշկական գործունեություն և մասնագիտական աշխատանքային առօրյա։</p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354384.jpg?v=1798211834" alt="Հերմինե Պողոսյան">
+          <div class="gallery-info">
+            <span data-i18n="galleryLabel">PROFESSIONAL MOMENTS</span>
+            <h3 data-i18n="galleryTitle2">Մասնագիտական զարգացում</h3>
+            <p data-i18n="galleryText2">Մասնագիտական փորձի և գիտելիքների շարունակական կատարելագործում։</p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354385.jpg?v=1798211838" alt="Հերմինե Պողոսյան">
+          <div class="gallery-info">
+            <span data-i18n="galleryLabel">PROFESSIONAL MOMENTS</span>
+            <h3 data-i18n="galleryTitle3">Աշխատանքային պահեր</h3>
+            <p data-i18n="galleryText3">Մասնագիտական գործունեության տարբեր դրվագներ։</p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354386.jpg?v=1798211843" alt="Հերմինե Պողոսյան">
+          <div class="gallery-info">
+            <span data-i18n="galleryLabel">PROFESSIONAL MOMENTS</span>
+            <h3 data-i18n="galleryTitle4">Մասնագիտական ուղի</h3>
+            <p data-i18n="galleryText4">Աշխատանքային և մասնագիտական կյանքի ակնթարթներ։</p>
+          </div>
+        </article>
+
+        <!-- DUPLICATE SET FOR SMOOTH LOOP -->
+
+        <article class="gallery-card" aria-hidden="true">
+          <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354383.jpg?v=1798211829" alt="">
+          <div class="gallery-info">
+            <span data-i18n="galleryLabel">PROFESSIONAL MOMENTS</span>
+            <h3 data-i18n="galleryTitle1">Մասնագիտական գործունեություն</h3>
+            <p data-i18n="galleryText1">Բժշկական գործունեություն և մասնագիտական աշխատանքային առօրյա։</p>
+          </div>
+        </article>
+
+        <article class="gallery-card" aria-hidden="true">
+          <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354384.jpg?v=1798211834" alt="">
+          <div class="gallery-info">
+            <span data-i18n="galleryLabel">PROFESSIONAL MOMENTS</span>
+            <h3 data-i18n="galleryTitle2">Մասնագիտական զարգացում</h3>
+            <p data-i18n="galleryText2">Մասնագիտական փորձի և գիտելիքների շարունակական կատարելագործում։</p>
+          </div>
+        </article>
+
+        <article class="gallery-card" aria-hidden="true">
+          <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354385.jpg?v=1798211838" alt="">
+          <div class="gallery-info">
+            <span data-i18n="galleryLabel">PROFESSIONAL MOMENTS</span>
+            <h3 data-i18n="galleryTitle3">Աշխատանքային պահեր</h3>
+            <p data-i18n="galleryText3">Մասնագիտական գործունեության տարբեր դրվագներ։</p>
+          </div>
+        </article>
+
+        <article class="gallery-card" aria-hidden="true">
+          <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354386.jpg?v=1798211843" alt="">
+          <div class="gallery-info">
+            <span data-i18n="galleryLabel">PROFESSIONAL MOMENTS</span>
+            <h3 data-i18n="galleryTitle4">Մասնագիտական ուղի</h3>
+            <p data-i18n="galleryText4">Աշխատանքային և մասնագիտական կյանքի ակնթարթներ։</p>
+          </div>
+        </article>
+
       </div>
-
-      <div class="gallery-item">
-        <img
-          src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354384.jpg?v=1798211834"
-          alt="Հերմինե Պողոսյան"
-          loading="lazy"
-        >
-      </div>
-
-      <div class="gallery-item">
-        <img
-          src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354385.jpg?v=1798211838"
-          alt="Հերմինե Պողոսյան"
-          loading="lazy"
-        >
-      </div>
-
-      <div class="gallery-item">
-        <img
-          src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926354386.jpg?v=1798211843"
-          alt="Հերմինե Պողոսյան"
-          loading="lazy"
-        >
-      </div>
-
     </div>
   </div>
 </section>
-
-<!-- CONTACT -->
 
 <section class="content-section contact" id="contact">
   <div class="container">
@@ -931,8 +1028,7 @@ footer p {
       <div class="contact-card">
         <div class="contact-icon">◎</div>
         <h3>Instagram</h3>
-        <a href="https://www.instagram.com/dr.hermine_poghosyan/"
-           target="_blank" rel="noopener">
+        <a href="https://www.instagram.com/dr.hermine_poghosyan/" target="_blank" rel="noopener">
           @dr.hermine_poghosyan
         </a>
       </div>
@@ -998,7 +1094,17 @@ hy: {
   edu7:"Ընդհանուր բժշկության ֆակուլտետ, բժշկի որակավորում",
   edu7place:"Երևանի պետական բժշկական համալսարան",
 
-  galleryTitle:"Լուսանկարներ",
+  galleryTitle:"Մասնագիտական գործունեություն",
+  galleryLabel:"ՄԱՍՆԱԳԻՏԱԿԱՆ ԱԿՆԹԱՐԹՆԵՐ",
+  galleryTitle1:"Մասնագիտական գործունեություն",
+  galleryText1:"Բժշկական գործունեություն և մասնագիտական աշխատանքային առօրյա։",
+  galleryTitle2:"Մասնագիտական զարգացում",
+  galleryText2:"Մասնագիտական փորձի և գիտելիքների շարունակական կատարելագործում։",
+  galleryTitle3:"Աշխատանքային պահեր",
+  galleryText3:"Մասնագիտական գործունեության տարբեր դրվագներ։",
+  galleryTitle4:"Մասնագիտական ուղի",
+  galleryText4:"Աշխատանքային և մասնագիտական կյանքի ակնթարթներ։",
+
   contactTitle:"Կապ",
   phoneTitle:"Հեռախոս",
   addressTitle:"Հասցե",
@@ -1032,7 +1138,7 @@ ru: {
   job3:"Медицинский центр «Медлайн»",
   job3role:"Врач-сонографист",
   job4:"Медицинский центр «Медлайн»",
-  job4role:"Врач-маммолог",
+  job4role:"Врач-маммографист",
 
   educationTitle:"Образование и повышение квалификации",
   edu1:"Система отчетности и данных визуализации молочных желез",
@@ -1050,7 +1156,17 @@ ru: {
   edu7:"Факультет общей медицины, квалификация врача",
   edu7place:"Ереванский государственный медицинский университет",
 
-  galleryTitle:"Фотографии",
+  galleryTitle:"Профессиональная деятельность",
+  galleryLabel:"ПРОФЕССИОНАЛЬНЫЕ МОМЕНТЫ",
+  galleryTitle1:"Профессиональная деятельность",
+  galleryText1:"Медицинская деятельность и профессиональные будни.",
+  galleryTitle2:"Профессиональное развитие",
+  galleryText2:"Постоянное совершенствование профессионального опыта и знаний.",
+  galleryTitle3:"Рабочие моменты",
+  galleryText3:"Различные моменты профессиональной деятельности.",
+  galleryTitle4:"Профессиональный путь",
+  galleryText4:"Моменты профессиональной и рабочей жизни.",
+
   contactTitle:"Контакты",
   phoneTitle:"Телефон",
   addressTitle:"Адрес",
@@ -1102,7 +1218,17 @@ en: {
   edu7:"Faculty of General Medicine, Medical Qualification",
   edu7place:"Yerevan State Medical University",
 
-  galleryTitle:"Gallery",
+  galleryTitle:"Professional Activity",
+  galleryLabel:"PROFESSIONAL MOMENTS",
+  galleryTitle1:"Professional Activity",
+  galleryText1:"Medical practice and professional daily work.",
+  galleryTitle2:"Professional Development",
+  galleryText2:"Continuous improvement of professional experience and knowledge.",
+  galleryTitle3:"Work Moments",
+  galleryText3:"Different moments from professional practice.",
+  galleryTitle4:"Professional Journey",
+  galleryText4:"Moments from professional and working life.",
+
   contactTitle:"Contact",
   phoneTitle:"Phone",
   addressTitle:"Address",
@@ -1128,13 +1254,11 @@ function changeLanguage(language) {
   });
 
   try {
-    localStorage.setItem("hermine-language", language);
-  } catch (error) {
-    // Language still works if browser storage is unavailable.
-  }
+    localStorage.setItem("hermine-language",language);
+  } catch(error) {}
 }
 
-languageSelect.addEventListener("change", function() {
+languageSelect.addEventListener("change",function() {
   changeLanguage(this.value);
 });
 
@@ -1142,7 +1266,7 @@ let savedLanguage = "hy";
 
 try {
   savedLanguage = localStorage.getItem("hermine-language") || "hy";
-} catch (error) {
+} catch(error) {
   savedLanguage = "hy";
 }
 
